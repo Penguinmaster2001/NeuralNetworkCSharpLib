@@ -1,0 +1,66 @@
+
+using System.Diagnostics;
+
+
+
+namespace MathUtils.LinearAlgebra;
+
+
+
+public interface IVector
+{
+    int Length { get; }
+
+    float[] Values { get; set; }
+
+
+
+    float this[int index] { get; set; }
+
+
+    static float Dot(IVector a, IVector b)
+    {
+        Debug.Assert(a.Length == b.Length, "Vectors must have the same length");
+
+        float dotProd = 0.0f;
+
+        for (int comp = 0; comp < a.Length; comp++)
+        {
+            dotProd += a[comp] * b[comp];
+        }
+
+        return dotProd;
+    }
+
+
+
+    static IVector operator *(IMatrix matrix, IVector vector)
+    {
+        Debug.Assert(matrix.NumColumns == vector.Length, "Vector length must match number of matrix columns");
+
+        float[] product = new float[matrix.NumColumns];
+
+        for (int col = 0; col < matrix.NumColumns; col++)
+        {
+            product[col] = IVector.Dot(matrix[col], vector);
+        }
+
+        return new Vector(product);
+    }
+
+
+
+    static IVector operator +(IVector a, IVector b)
+    {
+        Debug.Assert(a.Length == b.Length, "Vectors must have the same length");
+
+        float[] product = new float[a.Length];
+
+        for (int row = 0; row < a.Length; row++)
+        {
+            product[row] = a[row] + b[row];
+        }
+
+        return new Vector(product);
+    }
+}
