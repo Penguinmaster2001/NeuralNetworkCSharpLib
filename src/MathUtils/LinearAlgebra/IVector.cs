@@ -70,6 +70,10 @@ public interface IVector
 
 
 
+    static IVector operator *(IVector vector, float scalar) => scalar * vector;
+
+
+
     static IVector operator *(float scalar, IVector vector)
     {
         float[] product = new float[vector.Length];
@@ -77,6 +81,20 @@ public interface IVector
         for (int row = 0; row < vector.Length; row++)
         {
             product[row] = scalar * vector[row];
+        }
+
+        return new Vector(product);
+    }
+
+
+
+    static IVector operator /(IVector vector, float scalar)
+    {
+        float[] product = new float[vector.Length];
+
+        for (int row = 0; row < vector.Length; row++)
+        {
+            product[row] = vector[row] / scalar;
         }
 
         return new Vector(product);
