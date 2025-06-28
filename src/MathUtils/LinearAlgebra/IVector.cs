@@ -17,6 +17,9 @@ public interface IVector
 
     float this[int index] { get; set; }
 
+    public IMatrix Transposed();
+
+
 
     static float Dot(IVector a, IVector b)
     {
@@ -30,6 +33,23 @@ public interface IVector
         }
 
         return dotProd;
+    }
+
+
+
+    static IMatrix Tensor(IVector a, IVector b)
+    {
+        float[][] matrix = new float[b.Length][];
+
+        for (int col = 0; col < b.Length; col++)
+        {
+            for (int row = 0; row < a.Length; row++)
+            {
+                matrix[col][row] = b[col] * a[row];
+            }
+        }
+
+        return new Matrix(matrix);
     }
 
 
@@ -50,6 +70,20 @@ public interface IVector
 
 
 
+    static IVector operator *(float scalar, IVector vector)
+    {
+        float[] product = new float[vector.Length];
+
+        for (int row = 0; row < vector.Length; row++)
+        {
+            product[row] = scalar * vector[row];
+        }
+
+        return new Vector(product);
+    }
+
+
+
     static IVector operator +(IVector a, IVector b)
     {
         Debug.Assert(a.Length == b.Length, "Vectors must have the same length");
@@ -59,6 +93,38 @@ public interface IVector
         for (int row = 0; row < a.Length; row++)
         {
             product[row] = a[row] + b[row];
+        }
+
+        return new Vector(product);
+    }
+
+
+
+    static IVector operator -(IVector a, IVector b)
+    {
+        Debug.Assert(a.Length == b.Length, "Vectors must have the same length");
+
+        float[] product = new float[a.Length];
+
+        for (int row = 0; row < a.Length; row++)
+        {
+            product[row] = a[row] - b[row];
+        }
+
+        return new Vector(product);
+    }
+
+
+
+    static IVector operator *(IVector a, IVector b)
+    {
+        Debug.Assert(a.Length == b.Length, "Vectors must have the same length");
+
+        float[] product = new float[a.Length];
+
+        for (int row = 0; row < a.Length; row++)
+        {
+            product[row] = a[row] * b[row];
         }
 
         return new Vector(product);

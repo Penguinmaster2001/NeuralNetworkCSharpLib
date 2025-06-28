@@ -3,7 +3,7 @@ namespace MathUtils.LinearAlgebra;
 
 
 
-public class Matrix : IMatrix
+public readonly struct Matrix : IMatrix
 {
     public int NumColumns { get; }
     public int NumRows { get; }
@@ -38,6 +38,16 @@ public class Matrix : IMatrix
 
 
 
+    public Matrix(float[][] values)
+    {
+        NumRows = values.Length;
+        NumColumns = values[0].Length;
+
+        _values = values;
+    }
+
+
+
     public Matrix(float[,] values)
     {
         NumRows = values.GetLength(0);
@@ -45,7 +55,7 @@ public class Matrix : IMatrix
 
         _values = new float[NumColumns][];
 
-        for (int col = 0; col < NumRows; col++)
+        for (int col = 0; col < NumColumns; col++)
         {
             _values[col] = new float[NumRows];
 
@@ -65,17 +75,36 @@ public class Matrix : IMatrix
 
         _values = new float[NumColumns][];
 
-        for (int col = 0; col < NumRows; col++)
+        for (int col = 0; col < NumColumns; col++)
         {
             _values[col] = new float[NumRows];
 
             if (fill == 0.0f) break;
 
-            for (int row = 0; row < NumColumns; row++)
+            for (int row = 0; row < NumRows; row++)
             {
                 this[row, col] = fill;
             }
 
         }
+    }
+
+
+
+    public IMatrix Transposed()
+    {
+        float[][] matrix = new float[NumRows][];
+
+        for (int row = 0; row < NumRows; row++)
+        {
+            matrix[row] = new float[NumColumns];
+
+            for (int col = 0; col < NumColumns; col++)
+            {
+                matrix[row][col] = _values[col][row];
+            }
+        }
+
+        return new Matrix(matrix);
     }
 }

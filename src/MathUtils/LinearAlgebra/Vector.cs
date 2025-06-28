@@ -3,7 +3,7 @@ namespace MathUtils.LinearAlgebra;
 
 
 
-public class Vector : IVector
+public struct Vector : IVector
 {
     public int Length { get; }
 
@@ -42,4 +42,8 @@ public class Vector : IVector
 
         Length = Values.Length;
     }
+
+
+
+    public IMatrix Transposed() => new Matrix([Values]);
 }
