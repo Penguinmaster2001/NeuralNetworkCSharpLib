@@ -67,6 +67,8 @@ public class DenseLayer : ILayer
 
     public IVector Backward(IVector outputGradient, float learningRate)
     {
+        Debug.Assert(outputGradient.Length == OutputSize, $"Gradient and layer size must match ({outputGradient.Length}, {OutputSize})");
+
         IMatrix weightsGradient = IVector.Tensor(outputGradient, Input);
         Weights -= learningRate * weightsGradient;
         Bias -= learningRate * outputGradient;

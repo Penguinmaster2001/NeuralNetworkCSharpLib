@@ -1,8 +1,8 @@
 ﻿
 using MathUtils.LinearAlgebra;
 using MathUtils.Statistics;
+using NeuralNetworks;
 using NeuralNetworks.Activations;
-using NeuralNetworks.Layers;
 
 
 
@@ -14,8 +14,9 @@ public class Program
 {
     private static void Main(string[] args)
     {
-        int numEpochs = 100_000;
-        float learningRate = 0.01f;
+        int numEpochs = 1_000_000;
+
+        NeuralNetwork neuralNetwork = new(new TanhActivation(), 0.1f, 2, 3, 2, 1);
 
         IVector[] inputs = [
             new Vector([0, 0]),
@@ -31,40 +32,28 @@ public class Program
             new Vector([0]),
         ];
 
-        ILayer[] layers = [
-            new DenseLayer(2, 3),
-            new ActivationLayer(new TanhActivation()),
-            new DenseLayer(3, 1),
-            new ActivationLayer(new TanhActivation()),
-        ];
-
 
         for (int epoch = 0; epoch < numEpochs; epoch++)
         {
-            float error = 0.0f;
-
             foreach ((IVector input, IVector expectedOutput) in inputs.Zip(expectedOutputs))
             {
-                IVector output = input;
-                foreach (ILayer layer in layers)
-                {
-                    output = layer.Forward(output);
-                }
-
-                error += ErrorCalculations.MeanSquaredError(output,expectedOutput);
-
-                IVector gradient = ErrorCalculations.MeanSquaredErrorDerivative(output,expectedOutput);
-
-                foreach (ILayer layer in layers.Reverse())
-                {
-                    gradient = layer.Backward(gradient, learningRate);
-                }
+                neuralNetwork.Train(input, expectedOutput);
             }
 
-            error /= inputs.Length;
-
-            if (epoch % 1000 == 0)
+            if (epoch % 10_000 == 0)
             {
+                float error = 0.0f;
+
+                foreach ((IVector input, IVector expectedOutput) in inputs.Zip(expectedOutputs))
+                {
+                    IVector output = neuralNetwork.Sample(input);
+
+                    error += ErrorCalculations.MeanSquaredError(output, expectedOutput);
+
+                }
+
+                error /= inputs.Length;
+
                 Console.WriteLine($"{100.0f * (epoch + 1) / numEpochs:000.00}% done\tError: {error}");
             }
         }
@@ -72,13 +61,7 @@ public class Program
 
         foreach ((IVector input, IVector expectedOutput) in inputs.Zip(expectedOutputs))
         {
-            IVector output = input;
-            foreach (ILayer layer in layers)
-            {
-                output = layer.Forward(output);
-            }
-
-            Console.WriteLine($"input: {input}\texpected output: {expectedOutput}\toutput: {output}");
+            Console.WriteLine($"input: {input}\texpected output: {expectedOutput}\toutput: {neuralNetwork.Sample(input)}");
         }
     }
 }

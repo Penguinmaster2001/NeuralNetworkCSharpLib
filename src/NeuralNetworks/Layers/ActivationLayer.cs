@@ -1,4 +1,5 @@
 
+using System.Diagnostics;
 using MathUtils.LinearAlgebra;
 using NeuralNetworks.Activations;
 
@@ -36,6 +37,8 @@ public class ActivationLayer : ILayer
 
     public IVector Backward(IVector outputGradient, float learningRate)
     {
+        Debug.Assert(outputGradient.Length == Input.Length, $"Gradient and layer size must match ({outputGradient.Length}, {Input.Length})");
+
         return outputGradient * Activation.ActivationDerivative(Input);
     }
 }
