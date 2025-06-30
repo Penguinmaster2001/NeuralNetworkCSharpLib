@@ -10,21 +10,15 @@ namespace NeuralNetworks.Layers;
 
 public class ActivationLayer : ILayer
 {
-    public int InputSize { get; set; }
-    public int OutputSize { get; set; }
-
     public IVector Input { get; set; }
 
     public IActivation Activation { get; set; }
 
 
 
-    public ActivationLayer(int inputSize, int outputSize, IActivation activation)
+    public ActivationLayer(IActivation activation)
     {
-        InputSize = inputSize;
-        OutputSize = outputSize;
-
-        Input = new Vector(inputSize);
+        Input = new Vector(0);
 
         Activation = activation;
     }

@@ -9,9 +9,9 @@ namespace MathUtils.Statistics;
 
 public static class ErrorCalculations
 {
-    public static float MeanSquaredError(IVector input, IVector predicted)
+    public static float MeanSquaredError(IVector actual, IVector predicted)
     {
-        float[] difference = (input - predicted).Values;
+        float[] difference = (actual - predicted).Values;
 
         for (int i = 0; i < difference.Length; i++)
         {
@@ -22,6 +22,6 @@ public static class ErrorCalculations
     }
 
 
-    public static IVector MeanSquaredErrorDerivative(IVector input, IVector predicted)
-        => (input - predicted) * (2.0f / input.Length);
+    public static IVector MeanSquaredErrorDerivative(IVector actual, IVector predicted)
+        => (actual - predicted) * (2.0f / actual.Length);
 }

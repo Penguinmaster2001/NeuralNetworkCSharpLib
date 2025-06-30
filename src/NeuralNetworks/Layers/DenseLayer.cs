@@ -1,4 +1,5 @@
 
+using System.Diagnostics;
 using MathUtils.LinearAlgebra;
 
 
@@ -34,6 +35,8 @@ public class DenseLayer : ILayer
 
     public IVector Forward(IVector input)
     {
+        Debug.Assert(input.Length == InputSize, "Input and layer size must match");
+
         Input = input;
         return (Weights * Input) + Bias;
     }
