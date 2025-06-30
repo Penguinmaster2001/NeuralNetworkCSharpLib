@@ -1,7 +1,4 @@
 
-
-using MathUtils.LinearAlgebra;
-
 namespace NeuralNetworks.Activations;
 
 

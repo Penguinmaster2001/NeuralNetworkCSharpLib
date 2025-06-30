@@ -43,6 +43,8 @@ public interface IVector
 
         for (int col = 0; col < b.Length; col++)
         {
+            matrix[col] = new float[a.Length];
+
             for (int row = 0; row < a.Length; row++)
             {
                 matrix[col][row] = b[col] * a[row];
@@ -58,11 +60,11 @@ public interface IVector
     {
         Debug.Assert(matrix.NumColumns == vector.Length, "Vector length must match number of matrix columns");
 
-        float[] product = new float[matrix.NumColumns];
+        float[] product = new float[matrix.NumRows];
 
-        for (int col = 0; col < matrix.NumColumns; col++)
+        for (int row = 0; row < matrix.NumRows; row++)
         {
-            product[col] = IVector.Dot(matrix[col], vector);
+            product[row] = Dot(matrix.Row(row), vector);
         }
 
         return new Vector(product);

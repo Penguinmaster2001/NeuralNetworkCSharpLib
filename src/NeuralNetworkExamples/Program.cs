@@ -14,8 +14,8 @@ public class Program
 {
     private static void Main(string[] args)
     {
-        int numEpochs = 10_000;
-        float learningRate = 0.1f;
+        int numEpochs = 100_000;
+        float learningRate = 0.01f;
 
         IVector[] inputs = [
             new Vector([0, 0]),
@@ -51,9 +51,9 @@ public class Program
                     output = layer.Forward(output);
                 }
 
-                error += ErrorCalculations.MeanSquaredError(expectedOutput, output);
+                error += ErrorCalculations.MeanSquaredError(output,expectedOutput);
 
-                IVector gradient = ErrorCalculations.MeanSquaredErrorDerivative(expectedOutput, output);
+                IVector gradient = ErrorCalculations.MeanSquaredErrorDerivative(output,expectedOutput);
 
                 foreach (ILayer layer in layers.Reverse())
                 {
@@ -63,7 +63,22 @@ public class Program
 
             error /= inputs.Length;
 
-            Console.WriteLine($"{100.0f * (epoch + 1) / numEpochs:F000.00}% done\tError: {error}");
+            if (epoch % 1000 == 0)
+            {
+                Console.WriteLine($"{100.0f * (epoch + 1) / numEpochs:000.00}% done\tError: {error}");
+            }
+        }
+
+
+        foreach ((IVector input, IVector expectedOutput) in inputs.Zip(expectedOutputs))
+        {
+            IVector output = input;
+            foreach (ILayer layer in layers)
+            {
+                output = layer.Forward(output);
+            }
+
+            Console.WriteLine($"input: {input}\texpected output: {expectedOutput}\toutput: {output}");
         }
     }
 }

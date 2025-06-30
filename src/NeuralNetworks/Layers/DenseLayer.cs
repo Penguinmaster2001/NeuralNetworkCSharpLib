@@ -25,8 +25,30 @@ public class DenseLayer : ILayer
         InputSize = inputSize;
         OutputSize = outputSize;
 
-        Weights = new Matrix(outputSize, inputSize);
-        Bias = new Vector(inputSize);
+        Random random = new();
+
+        float[,] matrix = new float[InputSize, OutputSize];
+
+        for (int col = 0; col < InputSize; col++)
+        {
+            for (int row = 0; row < OutputSize; row++)
+            {
+                matrix[col, row] = random.NextSingle();
+            }
+        }
+
+
+        Weights = new Matrix(matrix);
+
+
+        float[] vector = new float[OutputSize];
+
+        for (int col = 0; col < OutputSize; col++)
+        {
+            vector[col] = random.NextSingle();
+        }
+
+        Bias = new Vector(vector);
 
         Input = new Vector(InputSize);
     }

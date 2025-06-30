@@ -12,9 +12,10 @@ public interface IMatrix
 
 
 
-    float this[int row, int col] { get; set; }
+    float this[int col, int row] { get; set; }
 
-    IVector this[int row] { get; set; }
+    IVector this[int col] { get; set; }
+    IVector Row(int row);
 
     public IMatrix Transposed();
 
@@ -30,7 +31,7 @@ public interface IMatrix
 
             for (int row = 0; row < matrix.NumRows; row++)
             {
-                scaledMatrix[col][row] = scalar * matrix[row, col];
+                scaledMatrix[col][row] = scalar * matrix[col, row];
             }
         }
 
@@ -51,7 +52,7 @@ public interface IMatrix
 
             for (int row = 0; row < a.NumRows; row++)
             {
-                matrix[col][row] = a[row, col] + b[row, col];
+                matrix[col][row] = a[col, row] + b[col, row];
             }
         }
 
@@ -72,7 +73,7 @@ public interface IMatrix
 
             for (int row = 0; row < a.NumRows; row++)
             {
-                matrix[col][row] = a[row, col] - b[row, col];
+                matrix[col][row] = a[col, row] - b[col, row];
             }
         }
 

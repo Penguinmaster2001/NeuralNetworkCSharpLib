@@ -11,7 +11,7 @@ public struct Vector : IVector
 
 
 
-    public float this[int index]
+    public readonly float this[int index]
     {
         get => Values[index];
         set => Values[index] = value;
@@ -45,5 +45,12 @@ public struct Vector : IVector
 
 
 
-    public IMatrix Transposed() => new Matrix([Values]);
+    public readonly IMatrix Transposed() => new Matrix([Values]);
+
+
+
+    public override readonly string ToString()
+    {
+        return $"[{string.Join(", ", Values)}]";
+    }
 }

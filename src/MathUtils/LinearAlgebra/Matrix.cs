@@ -1,4 +1,8 @@
 
+using System.Diagnostics;
+
+
+
 namespace MathUtils.LinearAlgebra;
 
 
@@ -15,7 +19,13 @@ public readonly struct Matrix : IMatrix
 
     public float this[int col, int row]
     {
-        get => _values[col][row];
+        get
+        {
+            Debug.Assert(0 <= col && col < NumColumns, $"col: {col}, NumColumns: {NumColumns}");
+            Debug.Assert(0 <= row && row < NumRows, $"row: {row}, NumRows: {NumRows}");
+
+            return _values[col][row];
+        }
         set => _values[col][row] = value;
     }
 
@@ -40,8 +50,8 @@ public readonly struct Matrix : IMatrix
 
     public Matrix(float[][] values)
     {
-        NumRows = values.Length;
-        NumColumns = values[0].Length;
+        NumColumns = values.Length;
+        NumRows = values[0].Length;
 
         _values = values;
     }
@@ -50,8 +60,8 @@ public readonly struct Matrix : IMatrix
 
     public Matrix(float[,] values)
     {
-        NumRows = values.GetLength(0);
-        NumColumns = values.GetLength(1);
+        NumColumns = values.GetLength(0);
+        NumRows = values.GetLength(1);
 
         _values = new float[NumColumns][];
 
@@ -79,11 +89,11 @@ public readonly struct Matrix : IMatrix
         {
             _values[col] = new float[NumRows];
 
-            if (fill == 0.0f) break;
+            // if (fill == 0.0f) break;
 
             for (int row = 0; row < NumRows; row++)
             {
-                this[row, col] = fill;
+                this[col, row] = fill;
             }
 
         }
@@ -106,5 +116,22 @@ public readonly struct Matrix : IMatrix
         }
 
         return new Matrix(matrix);
+    }
+
+
+
+    public IVector Row(int row)
+    {
+        Debug.Assert(_values is not null);
+
+        float[] vector = new float[NumColumns];
+
+        for (int col = 0; col < NumColumns; col++)
+        {
+            Debug.Assert(_values[col] is not null, $"Column {col} is null");
+            vector[col] = this[col, row];
+        }
+
+        return new Vector(vector);
     }
 }
