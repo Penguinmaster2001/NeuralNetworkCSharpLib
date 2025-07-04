@@ -38,7 +38,7 @@ public class XOR : IExample
         int numEpochs = Parameters.GetParameter<int>(args[0], 0);
         float learningRate = Parameters.GetParameter<float>(args[1], 1);
 
-        NeuralNetwork neuralNetwork = new(new TanhActivation(), learningRate, 2, 10, 10, 1);
+        NeuralNetwork neuralNetwork = new(new TanhActivation(), learningRate, 2, 2, 1);
 
         IVector[] inputs = [
             new Vector([0, 0]),
@@ -77,7 +77,7 @@ public class XOR : IExample
 
                 error /= inputs.Length;
 
-                Console.WriteLine($"{100.0f * (epoch + 1) / numEpochs:000.00}% done\tError: {error:0.00000}\tTime: {stopwatch.ElapsedMilliseconds}");
+                Console.WriteLine($"{100.0f * (epoch + 1) / numEpochs:000.00}% done\tError: {error:0.0000000}\tTime: {stopwatch.ElapsedMilliseconds}");
             }
         }
         stopwatch.Stop();
