@@ -29,14 +29,16 @@ public class XOR : IExample
 
     public void Run(string[] args)
     {
-        if (args.Length != 2)
+        if (args.Length != 4)
         {
+            Console.WriteLine(args.Length);
+            Console.WriteLine(string.Join(", ", args));
             Console.WriteLine(Parameters);
             return;
         }
 
-        int numEpochs = Parameters.GetParameter<int>(args[0], 0);
-        float learningRate = Parameters.GetParameter<float>(args[1], 1);
+        int numEpochs = Parameters.GetParameter<int>(args[1], 0);
+        float learningRate = Parameters.GetParameter<float>(args[3], 1);
 
         NeuralNetwork neuralNetwork = new(new TanhActivation(), learningRate, 2, 2, 1);
 
