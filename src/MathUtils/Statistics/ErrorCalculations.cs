@@ -22,6 +22,7 @@ public static class ErrorCalculations
     }
 
 
+
     public static IVector MeanSquaredErrorDerivative(IVector actual, IVector predicted)
         => (actual - predicted) * (2.0f / actual.Length);
 }

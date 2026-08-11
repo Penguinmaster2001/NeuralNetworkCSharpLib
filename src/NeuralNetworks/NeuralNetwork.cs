@@ -9,9 +9,7 @@ using NeuralNetworks.Layers;
 
 namespace NeuralNetworks;
 
-
-
-public class NeuralNetwork
+public class NeuralNetwork : INeuralNetwork
 {
     public int InputSize { get; private set; }
     public int OutputSize { get; private set; }
